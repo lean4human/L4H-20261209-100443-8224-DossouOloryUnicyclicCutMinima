@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-100443-8224-DossouOloryUnicyclicCutMinima",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an $n$-vertex graph $G$, let $N(G)$ be the number of nonempty vertex sets $S\\subseteq V(G)$ for which the induced graph $G[S]$ is connected. For each pair $(n,c)$ with $5\\le c\\le n-5$ or $c=n-3$, determine the minimum of $N(G)$ over the unicyclic graphs of order $n$ with exactly $c$ cut vertices. Give a construction of all graphs attaining the minimum, up to graph isomorphism.",
+          "title": "Dossou-Olory’s Problem 4.1 on unicyclic graphs with the fewest connected induced subgraphs",
+          "value": "Prescribing the number of cut vertices restricts which trees can be attached to the unique cycle. The problem asks how this constraint changes the sharp count of connected induced subgraphs and which isomorphism types can tie for the minimum."
+        },
+        "zh": {
+          "statement": "对一个 $n$ 阶图 $G$，令 $N(G)$ 为使诱导子图 $G[S]$ 连通的非空顶点集 $S\\subseteq V(G)$ 的个数。对每组满足 $5\\le c\\le n-5$ 或 $c=n-3$ 的参数 $(n,c)$，求恰有 $c$ 个割点的 $n$ 阶单圈图中 $N(G)$ 的最小值，并给出所有达到最小值的图的构造，按图同构分类。",
+          "title": "Dossou-Olory 第 4.1 题中单圈图的连通诱导子图最小值",
+          "value": "固定割点数会限制唯一的圈上可以挂接哪些树。本题要求确定这一约束下连通诱导子图数的精确最小值，以及哪些同构类型可以并列达到最小值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Audace A. V. Dossou-Olory"
+        ],
+        "locator": "Dossou-Olory, Problem 4.1, as restated in Alghafri and Dossou-Olory, arXiv:2612.00029v1, §8.4(4), printed p. 39. The registration covers the two ranges stated there.",
+        "path": "README.md",
+        "prior_credit": "Alghafri and Dossou-Olory restate Dossou-Olory’s question and settle other ranges in Corollaries 3 and 49. The earlier Theorem 9 of Dossou-Olory (arXiv:1812.02422v2) implies the case c = n − 3 because its unique minimizer lies in that class. TrureTuring contributors give a finite score formula, prove attainment, and characterize every equality case for all n ≥ c + 3. The pinned Lean declarations are GlobalMinimum.global_attainment and GlobalMinimum.result.",
+        "revision": "193dea45cceda87d18383adefad642fa20e56533",
+        "sha256": "6a72c5ad576a2a9e3cb08cb9da547d0a088c075efb646a023f9b13251be441a2"
+      },
+      "state": "preparing",
+      "target_digest": "c0e93a2d9d70bdf53e12e28f278583f64dbf9f54c60ac05f1cbf114b5c6863c2"
+    }
+  }
 }
