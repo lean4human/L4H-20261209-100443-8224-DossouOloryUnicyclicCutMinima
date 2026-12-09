@@ -24,6 +24,30 @@
           "value": "固定割点数会限制唯一的圈上可以挂接哪些树。本题要求确定这一约束下连通诱导子图数的精确最小值，以及哪些同构类型可以并列达到最小值。"
         }
       },
+      "review": {
+        "boundary_cases": "The first range includes n = c + 5 with c ≥ 5. The deficit-three range starts with the triangle at (n,c) = (3,0). When a positive-cut code has activeCount = c, its path adds zero vertices and its tip is the cycle root.",
+        "correspondence": {
+          "conclusion": "For each allowed pair the computed score is attained, bounds every graph in the class from below, and gives equality exactly for graphs isomorphic to a minimizing construction.",
+          "correspondence": "The cycle case gives the explicit zero-cut count. The positive-cut case computes scores of feasible cycle, path and leaf-bundle patterns and keeps all tied codes. The existential witness and the two-sided equality characterization are separate obligations in the proposition.",
+          "definitions": "N(G) counts nonempty connected induced vertex sets. A cut vertex disconnects the graph upon vertex deletion. The class consists of finite simple undirected connected graphs with equal edge and vertex counts, order n and exactly c cuts.",
+          "hypotheses": "The natural parameters satisfy either 5 ≤ c and c + 5 ≤ n, or c + 3 = n. Both conditions imply that n ≥ 3 and the class of graphs exists.",
+          "reviewer": "site-review-iMmHlRasmBmMY0UV6EOJHWxMTIfsRqxnFsMXb_quZ-E",
+          "scope": "The target covers both unicyclic ranges listed in §8.4(4). Theorem 9 of arXiv:1812.02422v2 already settles the deficit-three branch. The all-connected-graph conjecture, the 2-connected marked-set bound and the count of general connected subgraphs have their own source coordinates.",
+          "source_statement": "Dossou-Olory poses Problem 4.1 in §4 of DOI 10.61091/jcmcc128-07 for the class U(n,c) defined in §3. Alghafri and Dossou-Olory restate it in arXiv:2612.00029v1, §1.1, p. 3, and specify the two ranges in §8.4(4), p. 39."
+        },
+        "dependencies": "The frozen proposition imports Mathlib and defines the graph class, scores and constructions locally. The separate proof uses the fixed GlobalMinimum.global_attainment and GlobalMinimum.result declarations.",
+        "domains": "The parameters are natural numbers without an order bound. The graphs are simple graphs on arbitrary finite vertex types. Candidate codes are finite for each parameter pair.",
+        "evidence": {
+          "audit_sha256": "17ed015ab82989e219aec5c8f864ca8319030adc3c8572d2efbda00a4fdd2192",
+          "owner_pull_request": 1,
+          "proposal_sha256": "756041c3a0d06878d4b19ca5f6c22d756bafa216afe46723727f4bcb1fec7d6e"
+        },
+        "nonvacuity": "A cycle of length n − c with a pendant path of c new vertices supplies the class for every allowed pair. The positive-cut score list also contains a feasible triangle code, and the proposition explicitly requires attainment.",
+        "preparer": "site-publication-193dea45cceda87d18383adefad642fa20e56533",
+        "reviewer": "site-review-iMmHlRasmBmMY0UV6EOJHWxMTIfsRqxnFsMXb_quZ-E",
+        "source_sha256": "6a72c5ad576a2a9e3cb08cb9da547d0a088c075efb646a023f9b13251be441a2",
+        "target_digest": "c0e93a2d9d70bdf53e12e28f278583f64dbf9f54c60ac05f1cbf114b5c6863c2"
+      },
       "source": {
         "authors": [
           "Audace A. V. Dossou-Olory"
@@ -34,7 +58,7 @@
         "revision": "193dea45cceda87d18383adefad642fa20e56533",
         "sha256": "6a72c5ad576a2a9e3cb08cb9da547d0a088c075efb646a023f9b13251be441a2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c0e93a2d9d70bdf53e12e28f278583f64dbf9f54c60ac05f1cbf114b5c6863c2"
     }
   }

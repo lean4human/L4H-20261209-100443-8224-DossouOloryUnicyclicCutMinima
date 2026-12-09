@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The admissible parameter range gives n ≥ 3. The triangle belongs to the class at n = 3 and c = 0.",
+      "clause": "finite-simple-unicyclic-order",
+      "conclusion": "A connected finite simple graph with equal edge and vertex counts is unicyclic, so the comparison class has precisely the required kind and order.",
+      "definitions": "SimpleGraph represents a symmetric, loopless adjacency relation with at most one edge per unordered vertex pair. InClass counts edges and vertices as finite sets.",
+      "dependencies": "The graph class uses Mathlib SimpleGraph, Connected and Nat.card. A finite connected graph has a spanning tree with n − 1 edges, so one extra edge creates the unique cycle.",
+      "hypotheses": "InClass requires connectedness, equal numbers of vertices and edges, graph order exactly n and cut count exactly c.",
+      "nonvacuity": "A cycle of length n − c with a path of c new vertices at one cycle vertex exists for each admissible pair and has the prescribed class data.",
+      "quantifiers": "Every finite vertex type V and every SimpleGraph V occur in the universal graph clause for each admissible pair.",
+      "scope_and_credit": "The graph class is the one in Alghafri and Dossou-Olory §2.1 and the restriction specified for Dossou-Olory’s Problem 4.1 in §8.4(4).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Deleting any vertex of the triangle leaves an edge, so the c = 0 endpoint is covered by the definition.",
+      "clause": "cut-vertices",
+      "conclusion": "The count includes each cut vertex once by vertex identity, and the condition on InClass imposes the exact count.",
+      "definitions": "The complement of the singleton {v} consists of the surviving vertices. Inducing G on that complement models vertex deletion.",
+      "dependencies": "Mathlib graph induction and connectedness implement vertex deletion, with Nat.card giving the finite cardinality of the subtype.",
+      "hypotheses": "Graphs in InClass are connected and of admissible order, so deletion leaves a nonempty graph and disconnectedness is expressed by the negation of Connected.",
+      "nonvacuity": "For positive c, a cycle with a pendant path of c new vertices has c cuts, namely the cycle attachment and the internal new path vertices.",
+      "quantifiers": "The subtype ranges over every vertex v of G, and InClass fixes the resulting count to equal c.",
+      "scope_and_credit": "The count implements the deletion definition cited to Alghafri and Dossou-Olory §2.1, p. 10.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every singleton qualifies and the empty set is excluded. The full vertex set qualifies for each graph in the connected class.",
+      "clause": "connected-induced-subgraphs",
+      "conclusion": "Each qualifying S contributes one induced subgraph to N(G), with its edge set determined by G and S.",
+      "definitions": "G.induce S inherits all edges between vertices of S. Mathlib’s Connected includes nonemptiness of the subtype of vertices.",
+      "dependencies": "The definition depends on Mathlib’s induced graph, Connected and cardinality of a finite subtype.",
+      "hypotheses": "V is finite for each graph in the target, so both the set of subsets and its connected-set subtype are finite.",
+      "nonvacuity": "At the smallest class member, the triangle, all seven nonempty subsets qualify, which agrees with the zero-cut score.",
+      "quantifiers": "For each graph G, the count ranges over all subsets S of its vertex type V and counts those satisfying the induced connectivity predicate.",
+      "scope_and_credit": "This is the induced-set count N(G) of §1.1, p. 2. The paper’s separate question on F appears in §8.4(5).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first disjunct starts at (10, 5) and includes n = c + 5. The second begins at (3, 0). The deficit-four case lies outside both.",
+      "clause": "parameter-range",
+      "conclusion": "The existence, lower bound and equality statements apply to each pair in the union of the two stated ranges.",
+      "definitions": "n is the order and c the cut-vertex count. Writing c + 5 ≤ n and c + 3 = n expresses the integer inequalities without saturating subtraction.",
+      "dependencies": "Only elementary natural arithmetic is needed to pass from either source range to the feasibility condition used by global_attainment.",
+      "hypotheses": "The first disjunct imposes c ≥ 5 and n ≥ c + 5. The second imposes n = c + 3 and permits c = 0.",
+      "nonvacuity": "Each disjunct implies n ≥ c + 3, so a cycle of length n − c with an attached path of c new vertices supplies a nonempty graph class.",
+      "quantifiers": "The outer universal quantifier covers every pair of natural numbers n and c satisfying either disjunct, with no maximum order.",
+      "scope_and_credit": "Both ranges occur verbatim in §8.4(4), p. 39. The journal’s Problem 4.1 has the wider domain 0 ≤ c < n − 2. Dossou-Olory’s Theorem 9 already answers the deficit-three branch.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At (3, 0) the cycle formula gives seven. Positive-cut cases include d = 3 and d = 5 and allow a zero-extension path.",
+      "clause": "minimum-computation",
+      "conclusion": "Together with attainment and the global bound, the explicit score computation determines the actual minimum for every requested pair.",
+      "definitions": "At c = 0 the value counts the full cycle and all proper cyclic intervals. At positive c the value minimizes explicit scores computed from a finite list of cycle, path and leaf-bundle codes.",
+      "dependencies": "PatternCode bounds cycle length and leaf multiplicities using d. intervalScore uses finite sums and products over cyclic intervals, plus the connected sets in the attachment.",
+      "hypotheses": "The deficit d = n − c is at least three. Feasible positive-cut codes fit that deficit and have activeCount ≤ c, which makes the path length c − activeCount valid.",
+      "nonvacuity": "For c > 0 and d ≥ 3, the triangle code with d − 2 end leaves, zero other leaves and activeCount = 1 is feasible. The empty-score default is therefore unreachable on the target domain.",
+      "quantifiers": "For each admissible parameter pair the target fixes a specific natural number familyMinimumScore c (n − c).",
+      "scope_and_credit": "The fixed TrureTuring construction supplies the finite formula for both branches. In deficit three the earlier Theorem 9 also gives the closed value (n² + 3n − 4)/2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At (3, 0) the witness is the triangle. For positive cuts the witness is the graph of a feasible score-minimizing code.",
+      "clause": "attainment",
+      "conclusion": "The witnessing graph lies in the class and its objective equals the computed number, establishing attainment of the proposed lower bound.",
+      "definitions": "InClass fixes the graph class and connectedSetCount is the number of nonempty connected induced vertex sets.",
+      "dependencies": "GlobalMinimum.global_attainment is the fixed proved declaration delivering the entire existential conjunct.",
+      "hypotheses": "The two source ranges both imply c + 3 ≤ n, the feasibility hypothesis of the fixed upstream existence theorem.",
+      "nonvacuity": "Finite score enumeration produces a witness for positive cuts because at least the triangle pattern with a suitable end bundle is feasible.",
+      "quantifiers": "For every admissible pair, a vertex type, finite instance and graph are existentially quantified inside the scope of that pair.",
+      "scope_and_credit": "Attainment formalizes the request to determine an actual minimum. The witness theorem is credited to the TrureTuring contributors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality includes the zero-cut triangle and every positive-cut class in both source ranges.",
+      "clause": "sharp-lower-bound",
+      "conclusion": "The computed number is at most the objective value of every competing graph, in the direction needed for a minimum.",
+      "definitions": "The left side is the parameter-dependent construction score and the right side counts the connected induced vertex sets of the given graph.",
+      "dependencies": "GlobalMinimum.result gives the lower bound on the entire graph class, including arbitrary graphs beyond the enumerated constructions.",
+      "hypotheses": "The universal implication assumes InClass G n c, including connectedness and the exact edge, order and cut-count data.",
+      "nonvacuity": "The preceding existential conjunct supplies a graph with equality in each class, so the bound is sharp.",
+      "quantifiers": "The lower bound is universal over finite vertex types and their simple graphs for each admissible pair.",
+      "scope_and_credit": "Section 8.4(4) specifies the comparison problem. The fixed upstream result establishes the lower bound and covers every pair requested there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The triangle is covered by the bare-cycle branch. In positive-cut cases tied codes are all retained, and duplicate isomorphic representations are allowed.",
+      "clause": "all-equality-cases",
+      "conclusion": "The forward implication covers every minimizer. The reverse implication proves that each represented graph in the class attains the score.",
+      "definitions": "EqualityCase uses a graph isomorphism to the bare cycle at zero cuts or to a constructed graph from minimizingPatterns at positive cuts.",
+      "dependencies": "Both implications follow from GlobalMinimum.result. The positive branch uses score preservation under graph isomorphism and the proved reduction of minimizers to patterns.",
+      "hypotheses": "The minimizing codes satisfy the finite pattern constraints and have score equal to the computed minimum. The graph under comparison lies in InClass.",
+      "nonvacuity": "Attainment and the forward direction give at least one represented graph for every admissible pair. Each feasible code constructs a graph with the class data.",
+      "quantifiers": "For every graph in the fixed class, equality with the sharp score is equivalent to an isomorphism condition. The positive-cut condition quantifies existentially over every tied code.",
+      "scope_and_credit": "The journal’s Problem 4.1 asks to characterize the minimizing graphs. Section 8.4(4) restricts the cut counts, and the pinned TrureTuring result supplies the classification up to isomorphism, including all ties.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "756041c3a0d06878d4b19ca5f6c22d756bafa216afe46723727f4bcb1fec7d6e",
+  "repository": "lean4human/L4H-20261209-100443-8224-DossouOloryUnicyclicCutMinima",
+  "reviewer_operation": "site-review-iMmHlRasmBmMY0UV6EOJHWxMTIfsRqxnFsMXb_quZ-E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original journal’s §3 and Problem 4.1 give the class U(n,c) and ask which graphs achieve the least connected induced subgraph count. The directly checked v1 paper §1.1 and §2.1 specify the finite simple undirected setting, nonempty induced connected sets, cut vertices and unicyclicity. Section 8.4(4) fixes both parameter ranges, which are equivalent to the Lean disjuncts in natural arithmetic. The computed score, its attainment, the lower bound on every graph in the class and the two-way isomorphism classification give the required answer at every allowed pair. Corollaries 3 and 49 concern other cut counts. Dossou-Olory’s earlier Theorem 9 gives the exact bound and equality case at c = n − 3. The pinned TrureTuring declarations prove both branches with the finite constructions used in the target.",
+  "source_digest": "6a72c5ad576a2a9e3cb08cb9da547d0a088c075efb646a023f9b13251be441a2",
+  "target_id": "proposition"
+}
