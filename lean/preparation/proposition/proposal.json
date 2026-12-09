@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The graphs are finite, simple and undirected. A unicyclic graph is connected and has $|E(G)|=|V(G)|$.",
+      "id": "finite-simple-unicyclic-order",
+      "lean_fragment": "  (G.Connected ∧ Nat.card G.edgeSet = Nat.card V) ∧ Nat.card V = n ∧ UnicyclicCutMinima.cutCount G = c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A cut vertex $v$ is one for which the graph induced by $V(G)\\setminus\\{v\\}$ is disconnected.",
+      "id": "cut-vertices",
+      "lean_fragment": "Nat.card {v : V // ¬ (G.induce ({v}ᶜ : Set V)).Connected}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $N(G)$ be the number of nonempty vertex sets $S\\subseteq V(G)$ for which the induced graph $G[S]$ is connected.",
+      "id": "connected-induced-subgraphs",
+      "lean_fragment": "Nat.card {S : Set V // (G.induce S).Connected}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each pair $(n,c)$ with $5\\le c\\le n-5$ or $c=n-3$",
+      "id": "parameter-range",
+      "lean_fragment": "∀ n c : ℕ, ((5 ≤ c ∧ c + 5 ≤ n) ∨ c + 3 = n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "determine the minimum of $N(G)$ over the unicyclic graphs of order $n$ with exactly $c$ cut vertices.",
+      "id": "minimum-computation",
+      "lean_fragment": "if c = 0 then d * (d - 1) + 1 else minimumScore c d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "determine the minimum of $N(G)$ over the unicyclic graphs of order $n$ with exactly $c$ cut vertices.",
+      "id": "attainment",
+      "lean_fragment": "    (∃ (V : Type) (_ : Finite V) (G : SimpleGraph V),\n      UnicyclicCutMinima.InClass G n c ∧\n        UnicyclicCutMinima.connectedSetCount G = familyMinimumScore c (n - c))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "determine the minimum of $N(G)$ over the unicyclic graphs of order $n$ with exactly $c$ cut vertices.",
+      "id": "sharp-lower-bound",
+      "lean_fragment": "familyMinimumScore c (n - c) ≤ UnicyclicCutMinima.connectedSetCount G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give a construction of all graphs attaining the minimum, up to graph isomorphism.",
+      "id": "all-equality-cases",
+      "lean_fragment": "        (UnicyclicCutMinima.connectedSetCount G = familyMinimumScore c (n - c) ↔\n          UnicyclicCutMinima.EqualityCase G n c)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-193dea45cceda87d18383adefad642fa20e56533",
+  "reading": {
+    "en": {
+      "contribution": "The target determines the exact score, realizes it in each admissible class, and describes all minimizing graphs up to isomorphism by a finite construction.",
+      "credit": "Audace A. V. Dossou-Olory posed Problem 4.1. Ahmed Alghafri and Dossou-Olory restate the two ranges in §8.4(4). Dossou-Olory’s earlier Theorem 9 settles c = n − 3. The finite score, global attainment, and all equality cases are supplied by the pinned TrureTuring declarations.",
+      "motivation": "Fixing the number of cut vertices constrains how trees can attach to the unique cycle and can change the sharp connected induced subgraph count.",
+      "statement": "For an $n$-vertex graph $G$, let $N(G)$ be the number of nonempty vertex sets $S\\subseteq V(G)$ for which the induced graph $G[S]$ is connected. For each pair $(n,c)$ with $5\\le c\\le n-5$ or $c=n-3$, determine the minimum of $N(G)$ over the unicyclic graphs of order $n$ with exactly $c$ cut vertices. Give a construction of all graphs attaining the minimum, up to graph isomorphism.",
+      "title": "Dossou-Olory’s Problem 4.1 on unicyclic graphs with the fewest connected induced subgraphs"
+    },
+    "zh": {
+      "contribution": "目标给出每组参数下的精确分数，证明该分数可以达到，并用有限构造刻画所有极小图的同构类型。",
+      "credit": "Audace A. V. Dossou-Olory 提出第 4.1 题，Ahmed Alghafri 与 Dossou-Olory 在第 8.4 节第 (4) 项重述两个范围。Dossou-Olory 较早论文的定理 9 已回答 c = n − 3 分支。覆盖两段范围的有限评分、全局可达性及全部取等情形由固定版本的 TrureTuring 声明给出。",
+      "motivation": "固定割点数会限制树在唯一圈上的挂接方式，并可能改变连通诱导子图数的最小值。",
+      "statement": "对一个 $n$ 阶图 $G$，令 $N(G)$ 为使诱导子图 $G[S]$ 连通的非空顶点集 $S\\subseteq V(G)$ 的个数。对每组满足 $5\\le c\\le n-5$ 或 $c=n-3$ 的参数 $(n,c)$，求恰有 $c$ 个割点的 $n$ 阶单圈图中 $N(G)$ 的最小值，并给出所有达到最小值的图的构造，按图同构分类。",
+      "title": "Dossou-Olory 第 4.1 题中单圈图的连通诱导子图最小值"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-100443-8224-DossouOloryUnicyclicCutMinima",
+  "review_scope": {
+    "boundary_cases": "The first range includes n = c + 5 with c ≥ 5. The deficit-three range starts with the triangle at (n,c) = (3,0). When a positive-cut code has activeCount = c, its path adds zero vertices and its tip is the cycle root.",
+    "correspondence": {
+      "conclusion": "For each allowed pair the computed score is attained, bounds every graph in the class from below, and gives equality exactly for graphs isomorphic to a minimizing construction.",
+      "correspondence": "The cycle case gives the explicit zero-cut count. The positive-cut case computes scores of feasible cycle, path and leaf-bundle patterns and keeps all tied codes. The existential witness and the two-sided equality characterization are separate obligations in the proposition.",
+      "definitions": "N(G) counts nonempty connected induced vertex sets. A cut vertex disconnects the graph upon vertex deletion. The class consists of finite simple undirected connected graphs with equal edge and vertex counts, order n and exactly c cuts.",
+      "hypotheses": "The natural parameters satisfy either 5 ≤ c and c + 5 ≤ n, or c + 3 = n. Both conditions imply that n ≥ 3 and the class of graphs exists.",
+      "reviewer": "site-review-iMmHlRasmBmMY0UV6EOJHWxMTIfsRqxnFsMXb_quZ-E",
+      "scope": "The target covers both unicyclic ranges listed in §8.4(4). Theorem 9 of arXiv:1812.02422v2 already settles the deficit-three branch. The all-connected-graph conjecture, the 2-connected marked-set bound and the count of general connected subgraphs have their own source coordinates.",
+      "source_statement": "Dossou-Olory poses Problem 4.1 in §4 of DOI 10.61091/jcmcc128-07 for the class U(n,c) defined in §3. Alghafri and Dossou-Olory restate it in arXiv:2612.00029v1, §1.1, p. 3, and specify the two ranges in §8.4(4), p. 39."
+    },
+    "dependencies": "The frozen proposition imports Mathlib and defines the graph class, scores and constructions locally. The separate proof uses the fixed GlobalMinimum.global_attainment and GlobalMinimum.result declarations.",
+    "domains": "The parameters are natural numbers without an order bound. The graphs are simple graphs on arbitrary finite vertex types. Candidate codes are finite for each parameter pair.",
+    "nonvacuity": "A cycle of length n − c with a pendant path of c new vertices supplies the class for every allowed pair. The positive-cut score list also contains a feasible triangle code, and the proposition explicitly requires attainment.",
+    "preparer": "site-publication-193dea45cceda87d18383adefad642fa20e56533",
+    "reviewer": "site-review-iMmHlRasmBmMY0UV6EOJHWxMTIfsRqxnFsMXb_quZ-E",
+    "source_sha256": "6a72c5ad576a2a9e3cb08cb9da547d0a088c075efb646a023f9b13251be441a2",
+    "target_digest": "c0e93a2d9d70bdf53e12e28f278583f64dbf9f54c60ac05f1cbf114b5c6863c2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Audace A. V. Dossou-Olory"
+    ],
+    "locator": "Dossou-Olory, Problem 4.1, as restated in Alghafri and Dossou-Olory, arXiv:2612.00029v1, §8.4(4), printed p. 39. The registration covers the two ranges stated there.",
+    "path": "README.md",
+    "prior_credit": "Alghafri and Dossou-Olory restate Dossou-Olory’s question and settle other ranges in Corollaries 3 and 49. The earlier Theorem 9 of Dossou-Olory (arXiv:1812.02422v2) implies the case c = n − 3 because its unique minimizer lies in that class. TrureTuring contributors give a finite score formula, prove attainment, and characterize every equality case for all n ≥ c + 3. The pinned Lean declarations are GlobalMinimum.global_attainment and GlobalMinimum.result.",
+    "revision": "193dea45cceda87d18383adefad642fa20e56533",
+    "sha256": "6a72c5ad576a2a9e3cb08cb9da547d0a088c075efb646a023f9b13251be441a2"
+  },
+  "source_digest": "6a72c5ad576a2a9e3cb08cb9da547d0a088c075efb646a023f9b13251be441a2",
+  "sources": {
+    "README.md": {
+      "sha256": "6a72c5ad576a2a9e3cb08cb9da547d0a088c075efb646a023f9b13251be441a2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Algebra.Group.Fin.Basic\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite\nimport Mathlib.Combinatorics.SimpleGraph.CycleGraph\nimport Mathlib.Data.Finset.Max\nimport Mathlib.Data.Fintype.Sigma\nimport Mathlib.Data.Multiset.Replicate\nimport Mathlib.Data.Nat.Choose.Sum\n\nopen Finset SimpleGraph\n\n/- The construction and scoring definitions are from the pinned TrureTuring\n   UnicyclicMinimization modules. -/\n\n/-- This counts vertex subsets inducing connected graphs. Mathlib's `Connected`\nincludes nonemptiness of the induced vertex type. -/\nnoncomputable def UnicyclicCutMinima.connectedSetCount {V : Type*} (G : SimpleGraph V) : ℕ :=\n  Nat.card {S : Set V // (G.induce S).Connected}\n\n/-- The paper counts vertices whose induced vertex-deletion graph is disconnected. -/\nnoncomputable def UnicyclicCutMinima.cutCount (G : SimpleGraph V) : ℕ :=\n  Nat.card {v : V // ¬ (G.induce ({v}ᶜ : Set V)).Connected}\n\n/-- A unicyclic graph of order `n` with exactly `c` cut vertices. -/\ndef UnicyclicCutMinima.InClass {V : Type*} [Finite V] (G : SimpleGraph V) (n c : ℕ) : Prop :=\n  (G.Connected ∧ Nat.card G.edgeSet = Nat.card V) ∧ Nat.card V = n ∧ UnicyclicCutMinima.cutCount G = c\n\n/-- Cycle size is `m + 3`, with the distinguished vertex indexed by zero. -/\nstructure UnicyclicCutMinima.Score.Pattern (m : ℕ) where\n  rootLeaves : ℕ\n  endLeaves : ℕ\n  leaves : Fin (m + 2) → ℕ\n\nopen UnicyclicCutMinima.Score\n\ndef UnicyclicCutMinima.Score.Pattern.leafCount {m : ℕ} (p : Pattern m) : ℕ :=\n  p.rootLeaves + p.endLeaves + ∑ i, p.leaves i\n\ndef UnicyclicCutMinima.Score.Pattern.activeCount {m : ℕ} (p : Pattern m) : ℕ :=\n  1 + ((univ : Finset (Fin (m + 2))).filter fun i => p.leaves i ≠ 0).card\n\ndef UnicyclicCutMinima.Score.Pattern.Fits {m : ℕ} (p : Pattern m) (d : ℕ) : Prop :=\n  0 < p.endLeaves ∧ m + 3 + p.leafCount = d + p.activeCount\n\ninstance {m : ℕ} (p : Pattern m) (d : ℕ) : Decidable (p.Fits d) := inferInstanceAs (Decidable (_ ∧ _))\n\n/-- The ordinary leaves at a cycle vertex. The tip bundle is counted separately. -/\ndef UnicyclicCutMinima.Score.Pattern.atRoot {m : ℕ} (p : Pattern m) (i : Fin (m + 3)) : ℕ :=\n  Fin.cases p.rootLeaves p.leaves i\n\ndef UnicyclicCutMinima.Score.Pattern.factorB {m : ℕ} (p : Pattern m) : ℕ := 2 ^ p.endLeaves\n\n/-- The proper cyclic interval starting at `a` with `b + 1` vertices. -/\ndef UnicyclicCutMinima.Score.cyclicInterval {m : ℕ} (a : Fin (m + 3)) (b : Fin (m + 2)) :\n    Finset (Fin (m + 3)) :=\n  univ.filter fun v => (v - a).val ≤ b.val\n\n/-- The full cycle and the proper cyclic intervals, enumerated by their\nstarting vertex and length. -/\ndef UnicyclicCutMinima.Score.cyclicSupports (m : ℕ) : Finset (Finset (Fin (m + 3))) :=\n  insert univ ((univ : Finset (Fin (m + 3) × Fin (m + 2))).image\n    (fun ab => cyclicInterval ab.1 ab.2))\n\n/-- Compute the construction score by ranging over cyclic intervals. -/\ndef UnicyclicCutMinima.Score.Pattern.intervalScore {m : ℕ} (p : Pattern m) (c : ℕ) : ℕ :=\n  let x := c - p.activeCount\n  let P := ∑ s ∈ (cyclicSupports m).filter (fun s => 0 ∉ s), ∏ i ∈ s, 2 ^ p.atRoot i\n  let A := 2 ^ p.rootLeaves *\n    ∑ s ∈ (cyclicSupports m).filter (fun s => 0 ∈ s), ∏ i ∈ s.erase 0, 2 ^ p.atRoot i\n  let B := p.factorB\n  p.leafCount + P + x.choose 2 + (A + B) * x + A * B\n\n/-- The cycle size is at most the deficit. The excess over size `k` bounds\neach leaf multiplicity by `d - k + 1`. -/\nabbrev UnicyclicCutMinima.Score.PatternCode (d : ℕ) :=\n  Σ m : Fin (d - 2), Fin (d - (m.val + 3) + 2) × Fin (d - (m.val + 3) + 2) ×\n    (Fin (m.val + 2) → Fin (d - (m.val + 3) + 2))\n\ndef UnicyclicCutMinima.Score.PatternCode.pattern {d : ℕ}\n    (a : PatternCode d) : Pattern a.1.val :=\n  ⟨a.2.1.val, a.2.2.1.val, fun i => (a.2.2.2 i).val⟩\n\ndef UnicyclicCutMinima.Score.PatternCode.feasible {d : ℕ} (c : ℕ) (a : PatternCode d) : Prop :=\n  a.pattern.Fits d ∧ a.pattern.activeCount ≤ c\n\ninstance {d : ℕ} (c : ℕ) (a : PatternCode d) : Decidable (a.feasible c) :=\n  inferInstanceAs (Decidable (_ ∧ _))\n\n/-- All labelled feasible patterns with deficit `d` and `c` cut vertices. -/\ndef UnicyclicCutMinima.Score.feasiblePatterns (c d : ℕ) : Finset (PatternCode d) :=\n  univ.filter (PatternCode.feasible c)\n\n/-- Finite set of all attainable scores in the concentrated family. -/\ndef UnicyclicCutMinima.Score.candidateScores (c d : ℕ) : Finset ℕ :=\n  (feasiblePatterns c d).image fun a => a.pattern.intervalScore c\n\n/-- The minimum connected-set count for the positive-cut construction family.\nThe value is zero when the family is empty. -/\ndef UnicyclicCutMinima.Score.minimumScore (c d : ℕ) : ℕ :=\n  if h : (candidateScores c d).Nonempty then (candidateScores c d).min' h else 0\n\n/-- All labelled patterns attaining the computed minimum, including ties. -/\ndef UnicyclicCutMinima.Score.minimizingPatterns (c d : ℕ) : Finset (PatternCode d) :=\n  (feasiblePatterns c d).filter fun a => a.pattern.intervalScore c = minimumScore c d\n\n/-- Exact count for the two portions of the construction family.\nAt zero cuts the feasible graph family is the bare cycle of order `d`. -/\ndef UnicyclicCutMinima.Score.familyMinimumScore (c d : ℕ) : ℕ :=\n  if c = 0 then d * (d - 1) + 1 else minimumScore c d\n\n/-- Add a new vertex, `none`, joined only to `some r`. -/\ndef UnicyclicCutMinima.Score.addLeaf {V : Type*} (G : SimpleGraph V) (r : V) :\n    SimpleGraph (Option V) where\n  Adj x y := match x, y with\n    | none, none => False\n    | none, some y => y = r\n    | some x, none => x = r\n    | some x, some y => G.Adj x y\n  symm := ⟨by intro x y; cases x <;> cases y <;> simp [adj_comm]⟩\n  loopless := ⟨by intro x; cases x <;> simp⟩\n\n/-- A vertex type with `n` successively adjoined fresh vertices. -/\nabbrev UnicyclicCutMinima.Score.Layer (V : Type*) : ℕ → Type _\n  | 0 => V\n  | n + 1 => Option (Layer V n)\n\ndef UnicyclicCutMinima.Score.old {V : Type*} : (n : ℕ) → V → Layer V n\n  | 0, v => v\n  | n + 1, v => some (old n v)\n\ndef UnicyclicCutMinima.Score.tip {V : Type*} (r : V) : (x : ℕ) → Layer V x\n  | 0 => r\n  | _ + 1 => none\n\n/-- A path with `x` new vertices whose first edge starts at `r`. -/\ndef UnicyclicCutMinima.Score.extendPath {V : Type*} (G : SimpleGraph V) (r : V) :\n    (x : ℕ) → SimpleGraph (Layer V x)\n  | 0 => G\n  | x + 1 => addLeaf (extendPath G r x) (tip r x)\n\n/-- Attach one fresh leaf at each successive entry of a list of original vertices. -/\ndef UnicyclicCutMinima.Score.attachLeaves {V : Type*} (G : SimpleGraph V) :\n    (rs : List V) → SimpleGraph (Layer V rs.length)\n  | [] => G\n  | r :: rs => addLeaf (attachLeaves G rs) (old rs.length r)\n\n/-- The list of attachment sites, with one occurrence for each leaf. -/\nnoncomputable def UnicyclicCutMinima.Score.leafSites {V : Type*} [Fintype V]\n    (r : V) (x : ℕ) (a : V → ℕ) (q : ℕ) : List (Layer V x) :=\n  ((∑ i : V, Multiset.replicate (a i) (old x i)) +\n    Multiset.replicate q (tip r x)).toList\n\n/-- Start with G, add an x-vertex path at r and attach the prescribed numbers\nof leaves to the original vertices and to the path tip. At x = 0 the tip is r. -/\nnoncomputable def UnicyclicCutMinima.Score.pathAndLeaves {V : Type*} [Fintype V]\n    (G : SimpleGraph V) (r : V) (x : ℕ) (a : V → ℕ) (q : ℕ) :\n    SimpleGraph (Layer (Layer V x) (leafSites r x a q).length) :=\n  attachLeaves (extendPath G r x) (leafSites r x a q)\n\n/-- The vertices of the constructed cycle, path, and leaf bundles. -/\nabbrev UnicyclicCutMinima.Score.Pattern.Vertex {m : ℕ} (p : Pattern m) (c : ℕ) : Type :=\n  Layer (Layer (Fin (m + 3)) (c - p.activeCount))\n    (leafSites 0 (c - p.activeCount) p.atRoot p.endLeaves).length\n\n/-- The actual cycle with the prescribed path and bundles at cut-count parameter c. -/\nnoncomputable def UnicyclicCutMinima.Score.Pattern.graph {m : ℕ} (p : Pattern m) (c : ℕ) :\n    SimpleGraph (p.Vertex c) :=\n  pathAndLeaves (cycleGraph (m + 3)) 0 (c - p.activeCount) p.atRoot p.endLeaves\n\n/-- The isomorphism classes represented by the bare cycle or the minimizing pattern codes. -/\ndef UnicyclicCutMinima.EqualityCase {V : Type*} (G : SimpleGraph V) (n c : ℕ) : Prop :=\n  if c = 0 then Nonempty (G ≃g cycleGraph n)\n  else ∃ a : PatternCode (n - c), a ∈ minimizingPatterns c (n - c) ∧\n    Nonempty (G ≃g a.pattern.graph c)\n\n/-- Alghafri–Dossou-Olory, arXiv:2612.00029v1, §8.4(4).\nThe computed value is attained, is a lower bound, and gives all equality cases. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n c : ℕ, ((5 ≤ c ∧ c + 5 ≤ n) ∨ c + 3 = n) →\n    (∃ (V : Type) (_ : Finite V) (G : SimpleGraph V),\n      UnicyclicCutMinima.InClass G n c ∧\n        UnicyclicCutMinima.connectedSetCount G = familyMinimumScore c (n - c)) ∧\n    (∀ (V : Type) (_ : Finite V) (G : SimpleGraph V),\n      UnicyclicCutMinima.InClass G n c →\n        familyMinimumScore c (n - c) ≤ UnicyclicCutMinima.connectedSetCount G ∧\n        (UnicyclicCutMinima.connectedSetCount G = familyMinimumScore c (n - c) ↔\n          UnicyclicCutMinima.EqualityCase G n c))\n",
+    "state": "preparing",
+    "target_digest": "c0e93a2d9d70bdf53e12e28f278583f64dbf9f54c60ac05f1cbf114b5c6863c2"
+  },
+  "target_id": "proposition"
+}
